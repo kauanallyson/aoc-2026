@@ -1,4 +1,4 @@
-import { isBetween } from "utils";
+import { isBetween } from "./index";
 
 export const formatDay = (day: number | string) => {
     const parsedDay = Number(day);
@@ -16,7 +16,7 @@ export const validateDay = (day: number | string) => {
 
 export const generateTemplate = (
     day: number,
-) => `import { parseLines, readInput } from 'io'
+) => `import { parseLines, readInput } from '../utils/io'
 
 const input = await readInput('${formatDayName(day)}')
 

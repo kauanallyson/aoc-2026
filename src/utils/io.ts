@@ -1,4 +1,4 @@
-import type { Day } from "models";
+import type { Day } from "../models/index";
 
 type Transform<Res, Input = string> = (s: Input) => Res;
 

@@ -1,4 +1,4 @@
-import { parseLines, readInput } from "io";
+import { parseLines, readInput } from "../utils/io";
 
 const input = await readInput("day-01");
 

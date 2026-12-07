@@ -1,13 +1,13 @@
 import { existsSync } from "node:fs";
 import { mkdir } from "node:fs/promises";
 import chalk from "chalk";
-import { isBetween } from "utils";
+import { isBetween } from "../utils/index";
 import {
     formatDay,
     formatDayName,
     generateTemplate,
     validateDay,
-} from "utils/script";
+} from "../utils/script";
 import { fetchInput } from "./api";
 
 const setupDay = async (day: number) => {

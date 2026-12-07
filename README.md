@@ -41,7 +41,7 @@ bun setup 2
 O comando cria `src/day-02/index.ts` e `input.txt`, sem sobrescrever dias existentes. A parte 1 já vem com `readInput` e `parseLines`; adicione a função exportada `part2` quando for resolver a segunda parte.
 
 ```ts
-import { parseLines, readInput } from "io";
+import { parseLines, readInput } from "../utils/io";
 
 const input = await readInput("day-02");
 

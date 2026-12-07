@@ -5,7 +5,7 @@ import {
     formatPerformance,
     validateDay,
     withPerformance,
-} from "utils/script";
+} from "../utils/script";
 
 const runDay = async (day: number, isDevMode?: boolean) => {
     if (!validateDay(day)) {
