@@ -1,6 +1,6 @@
 # Advent of Code 2026
 
-Baseado no [template de matijaoe](https://github.com/matijaoe/advent-of-code), com Bun, TypeScript, ESLint e medição de tempo por parte.
+Baseado no [template de matijaoe](https://github.com/matijaoe/advent-of-code), com Bun, TypeScript, Biome e medição de tempo por parte.
 
 ## Preparação
 
@@ -41,18 +41,18 @@ bun setup 2
 O comando cria `src/day-02/index.ts` e `input.txt`, sem sobrescrever dias existentes. A parte 1 já vem com `readInput` e `parseLines`; adicione a função exportada `part2` quando for resolver a segunda parte.
 
 ```ts
-import { parseLines, readInput } from 'io'
+import { parseLines, readInput } from "io";
 
-const input = await readInput('day-02')
+const input = await readInput("day-02");
 
 export const part1 = () => {
-  const lines = parseLines(input)
-  return lines.length
-}
+    const lines = parseLines(input);
+    return lines.length;
+};
 
 export const part2 = () => {
-  // Sua solução
-}
+    // Sua solução
+};
 ```
 
 ## Verificação
