@@ -1,21 +1,6 @@
 # Advent of Code 2026
 
-Desafios organizados por dia, com espaço para as partes 1 e 2.
-
-```text
-days/
-  01/
-    part1.ts       # Solução da parte 1
-    part2.ts       # Solução da parte 2
-    example.txt
-    01.txt         # Input original
-template/
-  README.md        # Checklist do novo dia
-  part1.ts         # Vazio: parte 1
-  part2.ts         # Vazio: parte 2
-  input.txt        # Input pessoal
-  example.txt      # Exemplo do enunciado
-```
+Baseado no [template de matijaoe](https://github.com/matijaoe/advent-of-code), com Bun, TypeScript, ESLint e medição de tempo por parte.
 
 ## Preparação
 
@@ -23,46 +8,57 @@ template/
 bun install
 ```
 
-## Dia 1
+Para baixar inputs automaticamente, copie `.env.example` para `.env` e preencha `SESSION` com o cookie de sessão do Advent of Code. O ano deste projeto é `2026`. Sem uma sessão válida, o setup cria um input vazio para preenchimento manual.
 
-[Enunciado](https://adventofcode.com/2026/day/1).
+## Executar um dia
 
-Execute dentro da pasta do dia, pois o código original lê `01.txt` pelo diretório atual:
+Execute na raiz do projeto:
 
 ```sh
-cd days/01
-bun part1.ts
-bun part2.ts
+bun day 1
+bun day 1 --dev
 ```
 
-Os cálculos originais foram separados: cada arquivo imprime apenas o resultado da sua parte. O arquivo `example.txt` contém a lista do exemplo do enunciado. As soluções continuam lendo `01.txt`.
+O modo `--dev` mantém as saídas anteriores no terminal. Cada dia exporta `part1` e `part2`, que retornam suas respostas.
+
+```text
+src/
+  day-01/
+    index.ts       # Soluções das duas partes
+    input.txt      # Input pessoal preservado
+    example.txt    # Exemplo preservado
+  models/          # Tipos dos dias
+  scripts/         # Setup, execução e download do input
+  utils/           # Leitura, parsing e utilitários compartilhados
+```
 
 ## Novo dia
 
-Na raiz, gere o dia a partir do modelo:
-
 ```sh
-bun run new-day 2
+bun setup 2
 ```
 
-O comando cria `days/02`, atualiza o número do dia no README e preserva pastas existentes. Também aceita `02`.
+O comando cria `src/day-02/index.ts` e `input.txt`, sem sobrescrever dias existentes. A parte 1 já vem com `readInput` e `parseLines`; adicione a função exportada `part2` quando for resolver a segunda parte.
 
-Preencha o input, o exemplo e os arquivos de solução. Os arquivos `.ts` do modelo estão vazios.
+```ts
+import { parseLines, readInput } from 'io'
 
-```sh
-cd days/02
-bun part1.ts
-bun part2.ts
+const input = await readInput('day-02')
+
+export const part1 = () => {
+  const lines = parseLines(input)
+  return lines.length
+}
+
+export const part2 = () => {
+  // Sua solução
+}
 ```
 
-Execute dentro da pasta do dia para usar caminhos relativos como `input.txt` nas soluções. Cada parte tem seu arquivo e ambas podem ler o mesmo input. Salve o exemplo do enunciado em `example.txt`.
-
-A parte 2 é desbloqueada ao concluir a parte 1 no site do Advent of Code.
-
-## Verificação de tipos
-
-Na raiz:
+## Verificação
 
 ```sh
 bun run typecheck
+bun run lint
+bun run format
 ```
